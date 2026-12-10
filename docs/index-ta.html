@@ -208,12 +208,16 @@ body{padding-bottom:58px;}
   gtag('config', 'AW-17602111770');
 </script>
 <script>
+/* Google Ads conversion: Call / WhatsApp / booking-form call button */
+function bevinConversion() {
+  gtag('event', 'conversion', {'send_to': 'AW-17602111770/1lWLCKuKvuIcEJrSq8lB', 'transport_type': 'beacon'});
+}
 document.addEventListener('click', function(e) {
-  var link = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
-  if (link) {
-    gtag('event', 'conversion', {'send_to': 'AW-17602111770/1lWLCKuKvuIcEJrSq8lB'});
-  }
+  if (e.target.closest('a[href^="tel:"], a[href*="wa.me"]')) { bevinConversion(); }
 });
+document.addEventListener('submit', function(e) {
+  if (e.target.closest('.book-form')) { bevinConversion(); }
+}, true);
 </script>
 </head>
 <body>
